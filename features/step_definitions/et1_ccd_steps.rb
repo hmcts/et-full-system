@@ -223,6 +223,7 @@ Then(/^the multiple claimants should be present in CCD$/) do
 
   ccd_object.assert_primary_claimant(@claimant, @representative, @employment, @respondent, @claim_reference,
                                      office_lookup[office][:single][:case_type_id], @claim)
+  ccd_object.assert_primary_claimant_is_first(office_lookup[office][:single][:case_type_id])
 
   if @claimant[0].dig(:group_claims_csv)
     ccd_object.assert_secondary_xls_claimants(@claimant, @representative, @employment, @respondent,

@@ -140,3 +140,7 @@ Given('1000 employees making a claim by uploading CSV file') do
   @employment = FactoryBot.create(:employment, :still_employed)
   @claim = FactoryBot.create(:claim, :yes_to_whistleblowing_claim)
 end
+
+And(/^the primary claimant fails on the first export$/) do
+  @claimant[0] = FactoryBot.create(:claimant, :fake_ccd_error_502_once_claimant)
+end

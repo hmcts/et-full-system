@@ -141,6 +141,14 @@ Feature:
     When the completed form is submitted
     Then the multiple claimants should be present in CCD
 
+  # The lead claimant will be delayed by an error, we are ensuring that it remains the first in the collection
+  # sent to ccd.
+  Scenario: Multiple claimants - manually entering 3 claimant's details with the first being delayed
+    Given '3' employees making a claim
+    And the primary claimant fails on the first export
+    When the completed form is submitted
+    Then the multiple claimants should be present in CCD
+
   Scenario: Multiple claimants - uploading multiple claimants using CSV file
     Given 7 employees making a claim by uploading CSV file
     When the completed form is submitted

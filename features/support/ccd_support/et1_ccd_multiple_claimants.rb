@@ -35,6 +35,13 @@ module EtFullSystem
           expect(response['case_fields']).to include 'multipleName' => title
         end
 
+        def assert_primary_claimant_is_first(ccd_office)
+          found_primary_case = primary_case(ccd_office)
+          found_cases = cases(ccd_office)
+          index = found_cases.index { |found_case| found_case['ethosCaseReference'] == found_primary_case.dig('case_fields', 'ethosCaseReference') }
+          expect(index).to be 0
+        end
+
         def assert_primary_claimant(claimant, representative, employment, respondents, reference_number, ccd_office,
                                     claim)
           aggregate_failures 'validating key fields' do
@@ -73,7 +80,7 @@ module EtFullSystem
               doc.dig('value', 'uploadedDocument', 'document_filename')
             end
             expected_filenames = %W[
-              et1_#{claimant.first.first_name.underscore}_#{claimant.first.last_name.downcase.delete("'")}.pdf acas_#{respondents.first.name}.pdf
+              et1_#{claimant.first.first_name.underscore.delete("'-")}_#{claimant.first.last_name.downcase.delete("'-")}.pdf acas_#{respondents.first.name}.pdf
             ]
             # The first respondent's acas is guaranteed to be in CCD but the other 4 (max) may come
             # later - and are not really important - so we ignore them if they are present
