@@ -1,5 +1,5 @@
 source 'https://rubygems.org'
-
+ruby "~> 4.0.10"
 git_source(:github) do |repo_name|
   repo_name = "#{repo_name}/#{repo_name}" unless repo_name.include?("/")
   "https://github.com/#{repo_name}.git"
@@ -10,13 +10,14 @@ group :test do
   gem 'capybara', '~> 3.10'
   gem 'site_prism', '~> 5.0'
   gem 'i18n', '~> 1.8'
-  gem 'activesupport', '~> 7.0'
+  gem 'activesupport', '~> 8.0'
   gem 'cuprite', '~> 0.17'
   gem 'capybara-screenshot', '~> 1.0'
   gem 'cucumber', '~> 9.0'
   gem 'aws-sdk-s3', '~> 1.9'
   # OpenSSL gem to fix issues with cucumber test report uploads over HTTPS
-  gem 'openssl', '~> 3.3'
+  gem 'openssl', '~> 4.0'
+  gem 'ostruct', '~> 0.6.3'
 
   # Rubyzip used to test zip files
   gem 'rubyzip', '~> 2.3'

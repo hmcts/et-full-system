@@ -16,10 +16,10 @@ local: &local
   admin_url: https://admin.localhost:3443/admin
   sidekiq_url: https://et1.localhost:3443/apply/sidekiq
   mail_search_url: https://mail.localhost:3443/api/v1
-  ccd_auth_base_url: http://et_ccd.localhost:3100/auth
-  ccd_idam_base_url: http://et_ccd.localhost:3100/idam
-  ccd_data_store_base_url: http://et_ccd.localhost:3100/data_store
-  ccd_gateway_api_url: http://et_ccd.localhost:3100/api-gateway
+  ccd_auth_base_url: https://et-ccd.localhost:3443/auth
+  ccd_idam_base_url: https://et-ccd.localhost:3443/idam
+  ccd_data_store_base_url: https://et-ccd.localhost:3443/data_store
+  ccd_gateway_api_url: https://et-ccd.localhost:3443/api-gateway
   ccd_document_store_url_rewrite: false
   ccd_jurisdiction_id: EMPLOYMENT
   ccd_microservice: ccd_gw
@@ -27,8 +27,8 @@ local: &local
   ccd_use_sidam: true
   ccd_sidam_username: m@m.com
   ccd_sidam_password: p
-  ccd_case_management_ui_base_url: http://et_ccd.localhost:3100/case-management-web
-  ccd_case_management_ui_redirect_url: http://et_ccd.localhost:3100/case-management-web/oauth2redirect
+  ccd_case_management_ui_base_url: https://et-ccd.localhost/case-management-web
+  ccd_case_management_ui_redirect_url: https://et-ccd.localhost/case-management-web/oauth2redirect
 local_orbstack:
   <<: *local
   et1_url: https://et1.k8s.orb.local
