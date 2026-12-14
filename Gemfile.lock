@@ -113,7 +113,7 @@ GEM
     cuprite (0.17)
       capybara (~> 3.0)
       ferrum (~> 0.17.0)
-    date (3.3.4)
+    date (3.7.0)
     diff-lcs (1.6.2)
     domain_name (0.6.20240107)
     dotenv (2.8.1)
@@ -128,6 +128,7 @@ GEM
       concurrent-ruby (~> 1.1)
       webrick (~> 1.7)
       websocket-driver (~> 0.7)
+    ffi (1.17.4)
     ffi (1.17.4-aarch64-linux-gnu)
     ffi (1.17.4-arm64-darwin)
     hashdiff (1.1.0)
@@ -278,7 +279,7 @@ GEM
     sys-uname (1.5.1)
       ffi (~> 1.1)
       memoist3 (~> 1.0.0)
-    timeout (0.4.1)
+    timeout (0.6.1)
     ttfunk (1.7.0)
     tzinfo (2.0.6)
       concurrent-ruby (~> 1.0)
@@ -334,7 +335,7 @@ DEPENDENCIES
   site_prism (~> 5.0)
 
 RUBY VERSION
-   ruby 4.0.10p0
+  ruby 4.0.10p0
 
 BUNDLED WITH
-   4.1.2
+  4.1.2
